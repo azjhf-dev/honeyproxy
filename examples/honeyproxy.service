@@ -1,0 +1,17 @@
+[Unit]
+Description=honeyproxy - pre-inference honeytoken scanner for local LLM engines
+After=network.target
+
+[Service]
+Type=simple
+# Adjust user, paths and ports for your box.
+User=ash
+Environment=HONEYPROXY_UPSTREAM=http://127.0.0.1:8080
+Environment=HONEYPROXY_LISTEN=127.0.0.1:9000
+ExecStart=/usr/bin/python3 /opt/honeyproxy/honeyproxy.py /opt/honeyproxy/tokens.txt
+Restart=on-failure
+# Tokens reload on SIGHUP: systemctl reload honeyproxy
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target
